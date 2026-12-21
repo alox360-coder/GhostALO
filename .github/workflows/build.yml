@@ -91,14 +91,16 @@ jobs:
           SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
           SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
           SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
-        run: ./gradlew assembleRelease --no-daemon --stacktrace
+        run: ./gradlew assembleRelease bundleRelease --no-daemon --stacktrace
 
       - name: Verifica firma e crea checksum
         run: |
           APK=app/build/outputs/apk/release/app-release.apk
           cp "$APK" GhostALO.apk
+          cp app/build/outputs/bundle/release/app-release.aab GhostALO.aab
           cp app/build/outputs/mapping/release/mapping.txt GhostALO-mapping.txt || echo "::warning::mapping.txt non trovato"
           sha256sum GhostALO.apk > GhostALO.apk.sha256
+          sha256sum GhostALO.aab > GhostALO.aab.sha256
           cat GhostALO.apk.sha256
           APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner 2>/dev/null | sort -V | tail -1)
           if [ -n "$APKSIGNER" ]; then
@@ -124,7 +126,12 @@ jobs:
           tag_name: build-${{ github.run_number }}
           name: ${{ env.SIGNED == 'yes' && format('GhostALO (build {0})', github.run_number) || format('GhostALO TEST - chiave di prova (build {0})', github.run_number) }}
           prerelease: ${{ env.SIGNED != 'yes' }}
+          body: |
+            **IT** - Versione 1.0.1: compatibile con Android 16, interfaccia che rispetta le barre di sistema, store anche in inglese. GhostALO.apk per l'installazione diretta, GhostALO.aab per Google Play.
+            **EN** - Version 1.0.1: Android 16 compatible, UI respects system bars, store listing now also in English. GhostALO.apk for direct install, GhostALO.aab for Google Play.
           files: |
             GhostALO.apk
             GhostALO.apk.sha256
+            GhostALO.aab
+            GhostALO.aab.sha256
             GhostALO-mapping.txt

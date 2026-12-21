@@ -1,0 +1,1 @@
+Android 16 compatible. Full-screen layout that respects system bars. Store listing now also in English.

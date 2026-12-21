@@ -27,6 +27,7 @@ import android.text.format.DateFormat
 import android.text.format.Formatter
 import android.view.Gravity
 import android.view.View
+import android.view.WindowInsets
 import android.view.accessibility.AccessibilityManager
 import android.view.inputmethod.InputMethodManager
 import android.widget.Button
@@ -110,6 +111,12 @@ class MainActivity : Activity() {
         window.navigationBarColor = Color.BLACK
         val scroll = ScrollView(this)
         scroll.setBackgroundColor(Color.BLACK)
+        // Android 15+ disegna l'app a tutto schermo: lasciamo spazio a barre di sistema e notch.
+        scroll.setOnApplyWindowInsetsListener { v, insets ->
+            val b = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
+            v.setPadding(b.left, b.top, b.right, b.bottom)
+            WindowInsets.CONSUMED
+        }
         box = LinearLayout(this)
         box.orientation = LinearLayout.VERTICAL
         box.setPadding(dp(16), dp(28), dp(16), dp(28))

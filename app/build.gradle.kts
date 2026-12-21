@@ -11,19 +11,19 @@ val hasReleaseKey: Boolean = keystorePath != null && File(keystorePath).exists()
 // Versione dell'app: l'UNICO posto da cambiare a ogni release.
 // Il versionCode ne deriva (1.0 -> 10000, 1.2 -> 10200, 1.2.3 -> 10203) ed è lo stesso
 // per GitHub, F-Droid e build locali, così gli aggiornamenti restano coerenti.
-val appVersion = "1.0"
+val appVersion = "1.0.1"
 val appVersionCode: Int = appVersion.split(".").map { it.toInt() }.let { p ->
     p[0] * 10000 + (p.getOrNull(1) ?: 0) * 100 + (p.getOrNull(2) ?: 0)
 }
 
 android {
     namespace = "it.privacycheck"
-    compileSdk = 34
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "it.privacycheck"
         minSdk = 30
-        targetSdk = 34
+        targetSdk = 36
         versionCode = appVersionCode
         versionName = appVersion
     }
